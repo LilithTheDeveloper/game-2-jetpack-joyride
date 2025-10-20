@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://dhvm288l43vgp"]
+
+[node name="Pattern2" type="Node2D"]
+
+[node name="Node2D" type="Node2D" parent="."]
+position = Vector2(1, -378)
+
+[node name="Node2D2" type="Node2D" parent="."]
+position = Vector2(-123, -363)
+
+[node name="Node2D3" type="Node2D" parent="."]
+position = Vector2(134, -353)
+
+[node name="Node2D4" type="Node2D" parent="."]
+position = Vector2(300, -266)
+
+[node name="Node2D5" type="Node2D" parent="."]
+position = Vector2(-266, -261)

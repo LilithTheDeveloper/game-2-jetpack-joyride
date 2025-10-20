@@ -1,0 +1,37 @@
+[gd_scene load_steps=6 format=3 uid="uid://duutcsh0pbssr"]
+
+[ext_resource type="Texture2D" uid="uid://fyrm3ovbe2ul" path="res://Sprites/Background.png" id="1_etw40"]
+[ext_resource type="Texture2D" uid="uid://dxcmue6d8x1o5" path="res://Sprites/Stars.png" id="2_27ak2"]
+[ext_resource type="Texture2D" uid="uid://qci5rb587ik6" path="res://Sprites/Clouds_1.png" id="3_7kl6s"]
+[ext_resource type="Texture2D" uid="uid://bffaecnrr1k4x" path="res://Sprites/Clouds_2.png" id="4_hcp8y"]
+[ext_resource type="Texture2D" uid="uid://ec3x4h1wtf0r" path="res://Sprites/Clouds_3.png" id="5_rqs8y"]
+
+[node name="Background" type="Node2D"]
+scale = Vector2(4, 4)
+
+[node name="Sprite2D2" type="Sprite2D" parent="."]
+texture = ExtResource("1_etw40")
+
+[node name="Sprite2D2" type="Sprite2D" parent="Sprite2D2"]
+position = Vector2(0, -488.75)
+texture = ExtResource("1_etw40")
+
+[node name="Stars" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(-1.5, -286)
+texture = ExtResource("2_27ak2")
+
+[node name="Clouds1" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(0, -246)
+texture = ExtResource("3_7kl6s")
+
+[node name="Clouds2" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(0, -246)
+texture = ExtResource("4_hcp8y")
+
+[node name="Clouds3" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(0, -246)
+texture = ExtResource("5_rqs8y")

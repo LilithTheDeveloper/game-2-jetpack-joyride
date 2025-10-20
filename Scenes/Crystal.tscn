@@ -1,0 +1,19 @@
+[gd_scene load_steps=4 format=3 uid="uid://548geqpwhjao"]
+
+[ext_resource type="Script" uid="uid://baa2kjns31l7k" path="res://Scripts/Collectable.cs" id="1_m3owe"]
+[ext_resource type="Texture2D" uid="uid://bmjbs2ha3v1qk" path="res://Sprites/Crystal.png" id="1_txpt1"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_rgh2o"]
+radius = 16.90285
+
+[node name="Crystal" type="Area2D"]
+script = ExtResource("1_m3owe")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture_filter = 1
+scale = Vector2(4, 4)
+texture = ExtResource("1_txpt1")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+scale = Vector2(1.6245245, 1.6245245)
+shape = SubResource("CircleShape2D_rgh2o")

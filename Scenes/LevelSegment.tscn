@@ -1,0 +1,74 @@
+[gd_scene load_steps=10 format=3 uid="uid://dpopfjwyfop5t"]
+
+[ext_resource type="Texture2D" uid="uid://b6p44il6sembt" path="res://Sprites/Ground.png" id="1_rxw4n"]
+[ext_resource type="Script" uid="uid://lbsr8i6elfpp" path="res://Scripts/Level.cs" id="1_vsvp5"]
+[ext_resource type="Texture2D" uid="uid://fyrm3ovbe2ul" path="res://Sprites/Background.png" id="2_tj5wv"]
+[ext_resource type="Texture2D" uid="uid://qci5rb587ik6" path="res://Sprites/Clouds_1.png" id="4_ienac"]
+[ext_resource type="Texture2D" uid="uid://bffaecnrr1k4x" path="res://Sprites/Clouds_2.png" id="5_5rrr5"]
+[ext_resource type="Texture2D" uid="uid://ec3x4h1wtf0r" path="res://Sprites/Clouds_3.png" id="6_or7tv"]
+[ext_resource type="Texture2D" uid="uid://b7r0ml75hjxyr" path="res://Sprites/GroundGround.png" id="7_ienac"]
+[ext_resource type="Texture2D" uid="uid://dxcmue6d8x1o5" path="res://Sprites/Stars.png" id="8_uf8t1"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bmxlf"]
+size = Vector2(500, 27.27274)
+
+[node name="LevelSegment" type="StaticBody2D"]
+z_index = -1
+scale = Vector2(4, 4)
+script = ExtResource("1_vsvp5")
+
+[node name="GroundCollision" type="CollisionShape2D" parent="."]
+position = Vector2(0, 1)
+scale = Vector2(1, 0.21999991)
+shape = SubResource("RectangleShape2D_bmxlf")
+debug_color = Color(0.90477735, 0.00014131189, 0.75046164, 0.41960785)
+
+[node name="Background" type="Node2D" parent="."]
+texture_filter = 1
+position = Vector2(0, 41.75)
+
+[node name="Sprite2D2" type="Sprite2D" parent="Background"]
+z_index = -1
+texture = ExtResource("2_tj5wv")
+
+[node name="Sprite2D2" type="Sprite2D" parent="Background/Sprite2D2"]
+position = Vector2(0, -488.75)
+texture = ExtResource("2_tj5wv")
+
+[node name="Stars" type="Sprite2D" parent="Background"]
+z_index = -1
+texture_filter = 1
+position = Vector2(-1.5, -286)
+texture = ExtResource("8_uf8t1")
+
+[node name="Clouds1" type="Sprite2D" parent="Background"]
+z_index = -1
+texture_filter = 1
+position = Vector2(0, -246)
+texture = ExtResource("4_ienac")
+
+[node name="Clouds2" type="Sprite2D" parent="Background"]
+z_index = -1
+texture_filter = 1
+position = Vector2(0, -246)
+texture = ExtResource("5_5rrr5")
+
+[node name="Clouds3" type="Sprite2D" parent="Background"]
+z_index = -1
+texture_filter = 1
+position = Vector2(0, -246)
+texture = ExtResource("6_or7tv")
+
+[node name="GroundGround" type="Sprite2D" parent="Background"]
+z_index = -1
+texture_filter = 1
+position = Vector2(0, 212.25)
+texture = ExtResource("7_ienac")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+z_index = 2
+texture_filter = 1
+texture = ExtResource("1_rxw4n")
+
+[node name="ExitNode" type="Node2D" parent="."]
+position = Vector2(495, 0)

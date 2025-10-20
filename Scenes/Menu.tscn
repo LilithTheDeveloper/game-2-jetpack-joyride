@@ -1,0 +1,46 @@
+[gd_scene load_steps=6 format=3 uid="uid://d2uan05pxjjsx"]
+
+[ext_resource type="Script" uid="uid://cop5jub4h0j1r" path="res://Scripts/Menu.cs" id="1_s2c3o"]
+[ext_resource type="Texture2D" uid="uid://fyrm3ovbe2ul" path="res://Sprites/Background.png" id="1_syfuq"]
+[ext_resource type="FontFile" uid="uid://dp1c8wlynkhy0" path="res://Fonts/Micro5-Regular.ttf" id="2_s2c3o"]
+[ext_resource type="Texture2D" uid="uid://dbqd1r41k0u5l" path="res://Sprites/Banner.png" id="3_ma218"]
+
+[sub_resource type="Theme" id="Theme_idohh"]
+
+[node name="Menu" type="CanvasGroup"]
+script = ExtResource("1_s2c3o")
+
+[node name="Background" type="Sprite2D" parent="."]
+position = Vector2(570, 325)
+scale = Vector2(2.330131, 1.377355)
+texture = ExtResource("1_syfuq")
+
+[node name="StartButton" type="Button" parent="."]
+offset_left = 425.0
+offset_top = 288.0
+offset_right = 725.0
+offset_bottom = 369.0
+theme = SubResource("Theme_idohh")
+theme_override_fonts/font = ExtResource("2_s2c3o")
+theme_override_font_sizes/font_size = 72
+text = "Start Game"
+
+[node name="ExitButton" type="Button" parent="."]
+custom_minimum_size = Vector2(27.13, -1.025)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 424.0
+offset_top = 393.0
+offset_right = 724.0
+offset_bottom = 474.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = SubResource("Theme_idohh")
+theme_override_fonts/font = ExtResource("2_s2c3o")
+theme_override_font_sizes/font_size = 72
+text = "Exit Game"
+
+[node name="Banner" type="Sprite2D" parent="."]
+position = Vector2(568, 105)
+texture = ExtResource("3_ma218")

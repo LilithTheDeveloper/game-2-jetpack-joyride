@@ -1,0 +1,25 @@
+[gd_scene load_steps=4 format=3 uid="uid://c0atvjujopm0q"]
+
+[ext_resource type="Script" uid="uid://bruxr242lxjyk" path="res://Scenes/Obstacle.cs" id="1_8vx24"]
+[ext_resource type="Texture2D" uid="uid://dcq4tge7ypnpu" path="res://Sprites/Obstacle_Tree.png" id="2_sfrwf"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_bmxlf"]
+radius = 31.119034
+height = 254.0
+
+[node name="TreeObstacle" type="Area2D"]
+script = ExtResource("1_8vx24")
+
+[node name="ObstacleTree" type="Sprite2D" parent="."]
+texture_filter = 1
+scale = Vector2(4, 4)
+texture = ExtResource("2_sfrwf")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(-2, -6)
+shape = SubResource("CapsuleShape2D_bmxlf")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="."]
+position = Vector2(-3, -31)
+scale = Vector2(2.9242547, -0.38646242)
+shape = SubResource("CapsuleShape2D_bmxlf")

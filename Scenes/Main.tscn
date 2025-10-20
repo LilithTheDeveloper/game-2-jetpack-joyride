@@ -1,0 +1,156 @@
+[gd_scene load_steps=10 format=3 uid="uid://dkbkukr4ksk44"]
+
+[ext_resource type="PackedScene" uid="uid://dmda2kew1xv18" path="res://Scenes/Player_Belle.tscn" id="1_50glp"]
+[ext_resource type="PackedScene" uid="uid://dpopfjwyfop5t" path="res://Scenes/LevelSegment.tscn" id="3_rgh2o"]
+[ext_resource type="Theme" uid="uid://wukc342dfp7v" path="res://Themes/Main.tres" id="5_pbw6q"]
+[ext_resource type="Script" uid="uid://ch4cpxtilmvgt" path="res://Scripts/UserInterface.cs" id="6_v1gob"]
+[ext_resource type="PackedScene" uid="uid://c0atvjujopm0q" path="res://Scenes/TreeObstacle.tscn" id="7_jw32o"]
+[ext_resource type="Script" uid="uid://2f18tpc0ax77" path="res://Scripts/LevelManager.cs" id="8_50glp"]
+[ext_resource type="PackedScene" uid="uid://bnkle64newv60" path="res://Scenes/Pattern1.tscn" id="8_vy5pj"]
+[ext_resource type="PackedScene" uid="uid://dhvm288l43vgp" path="res://Scenes/Pattern2.tscn" id="9_bmxlf"]
+[ext_resource type="Script" uid="uid://301h0v2jtdu1" path="res://Scripts/CollectibleSpawner.cs" id="9_vy5pj"]
+
+[node name="Main" type="Node2D"]
+
+[node name="PlayerBelle" parent="." instance=ExtResource("1_50glp")]
+position = Vector2(168, -99)
+
+[node name="UserInterface" type="CanvasLayer" parent="."]
+script = ExtResource("6_v1gob")
+
+[node name="lblCrystalsContent" type="Label" parent="UserInterface"]
+texture_filter = 1
+offset_left = 155.0
+offset_top = 19.0
+offset_right = 253.0
+offset_bottom = 65.0
+theme = ExtResource("5_pbw6q")
+text = "0"
+
+[node name="lblCrystals" type="Label" parent="UserInterface/lblCrystalsContent"]
+layout_mode = 0
+offset_left = -138.0
+offset_right = -7.0
+offset_bottom = 46.0
+text = "Crystals: "
+
+[node name="lblDistanceContent" type="Label" parent="UserInterface"]
+texture_filter = 1
+offset_left = 155.0
+offset_top = 64.0
+offset_right = 253.0
+offset_bottom = 110.0
+theme = ExtResource("5_pbw6q")
+text = "0"
+
+[node name="lblCrystals" type="Label" parent="UserInterface/lblDistanceContent"]
+layout_mode = 0
+offset_left = -141.0
+offset_right = -10.0
+offset_bottom = 46.0
+text = "Distance:"
+
+[node name="lblGameOver" type="Label" parent="UserInterface"]
+texture_filter = 1
+offset_left = 360.0
+offset_top = 308.0
+offset_right = 769.0
+offset_bottom = 354.0
+theme = ExtResource("5_pbw6q")
+
+[node name="lblGameOver4" type="Label" parent="UserInterface/lblGameOver"]
+texture_filter = 1
+layout_mode = 0
+offset_left = -119.0
+offset_top = -96.0
+offset_right = 496.0
+offset_bottom = -23.0
+theme = ExtResource("5_pbw6q")
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 72
+text = "The witch has been burned"
+
+[node name="lblGameOver2" type="Label" parent="UserInterface/lblGameOver"]
+texture_filter = 1
+layout_mode = 0
+offset_left = -40.0
+offset_top = -48.0
+offset_right = 424.0
+offset_bottom = 25.0
+theme = ExtResource("5_pbw6q")
+theme_override_colors/font_color = Color(0.5785588, 0, 0.029992823, 1)
+theme_override_font_sizes/font_size = 72
+text = "but she will return..."
+
+[node name="lblGameOver3" type="Label" parent="UserInterface/lblGameOver"]
+texture_filter = 1
+layout_mode = 0
+offset_left = -11.0
+offset_top = 219.0
+offset_right = 334.0
+offset_bottom = 268.0
+theme = ExtResource("5_pbw6q")
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 48
+text = "Press SPACE to Restart"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="lblGameOver3" type="Label" parent="UserInterface/lblGameOver/lblGameOver3"]
+texture_filter = 1
+layout_mode = 0
+offset_left = -72.0
+offset_top = 47.0
+offset_right = 409.0
+offset_bottom = 96.0
+theme = ExtResource("5_pbw6q")
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 32
+text = "Press ESCAPE to return to menu"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="lblCrystalsAchieved" type="Label" parent="UserInterface"]
+texture_filter = 1
+offset_left = 383.0
+offset_top = 394.0
+offset_right = 792.0
+offset_bottom = 442.0
+theme = ExtResource("5_pbw6q")
+theme_override_font_sizes/font_size = 42
+text = "Crystals Recovered:"
+
+[node name="lblDistanceAchieved" type="Label" parent="UserInterface"]
+texture_filter = 1
+offset_left = 383.0
+offset_top = 430.0
+offset_right = 792.0
+offset_bottom = 478.0
+theme = ExtResource("5_pbw6q")
+theme_override_font_sizes/font_size = 42
+text = "Distance Achieved:"
+
+[node name="LevelManager" type="Node2D" parent="."]
+script = ExtResource("8_50glp")
+PlayerPath = NodePath("../PlayerBelle")
+SegmentScene = ExtResource("3_rgh2o")
+
+[node name="Spawner" type="Node2D" parent="LevelManager" node_paths=PackedStringArray("collectibleOrigin", "obstacleOrigin")]
+position = Vector2(-8, -181)
+script = ExtResource("9_vy5pj")
+collectibleOrigin = NodePath("../CollectibleOrigin")
+obstacle = ExtResource("7_jw32o")
+obstacleOrigin = NodePath("../ObstacleOrigin")
+patter1 = ExtResource("8_vy5pj")
+patter2 = ExtResource("9_bmxlf")
+
+[node name="CollectibleOrigin" type="Node2D" parent="LevelManager"]
+position = Vector2(2000, 0)
+
+[node name="ObstacleOrigin" type="Node2D" parent="LevelManager"]
+position = Vector2(2000, -130)
+
+[node name="Pattern" parent="." instance=ExtResource("8_vy5pj")]
+
+[node name="Pattern2" parent="." instance=ExtResource("9_bmxlf")]
+position = Vector2(0, -13)
